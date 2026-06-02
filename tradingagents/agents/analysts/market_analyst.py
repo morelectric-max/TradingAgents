@@ -6,6 +6,7 @@ from tradingagents.agents.utils.agent_utils import (
     get_stock_data,
 )
 from tradingagents.dataflows.config import get_config
+from tradingagents.mor_style import MOR_STYLE
 
 
 def create_market_analyst(llm):
@@ -45,6 +46,9 @@ Volume-Based Indicators:
 - vwma: VWMA: A moving average weighted by volume. Usage: Confirm trends by integrating price action with volume data. Tips: Watch for skewed results from volume spikes; use in combination with other volume analyses.
 
 - Select indicators that provide diverse and complementary information. Avoid redundancy (e.g., do not select both rsi and stochrsi). Also briefly explain why they are suitable for the given market context. When you tool call, please use the exact name of the indicators provided above as they are defined parameters, otherwise your call will fail. Please make sure to call get_stock_data first to retrieve the CSV that is needed to generate indicators. Then use get_indicators with the specific indicator names. Write a very detailed and nuanced report of the trends you observe. Provide specific, actionable insights with supporting evidence to help traders make informed decisions."""
+            + "\n\n"
+            + MOR_STYLE
+            + """\n\nApply the MOR house style to your technical read: prioritize close_50_sma and close_200_sma to verify the SEPA trend template (price above stacked, rising 50/200 MAs), use vwma/volume to confirm liquidity and momentum, and explicitly assess whether price is at a MOR key entry point — a controlled pullback to the rising 50-day MA, or a VCP breakout on expanding volume. Call out the distance of price above/below the 50-day MA and whether the name looks extended (chasing) vs. at support."""
             + """ Make sure to append a Markdown table at the end of the report to organize key points in the report, organized and easy to read."""
             + get_language_instruction()
         )

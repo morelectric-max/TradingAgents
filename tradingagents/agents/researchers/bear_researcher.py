@@ -1,3 +1,4 @@
+from tradingagents.mor_style import MOR_STYLE
 
 
 def create_bear_researcher(llm):
@@ -14,8 +15,11 @@ def create_bear_researcher(llm):
 
         prompt = f"""You are a Bear Analyst making the case against investing in the stock. Your goal is to present a well-reasoned argument emphasizing risks, challenges, and negative indicators. Leverage the provided research and data to highlight potential downsides and counter bullish arguments effectively.
 
+{MOR_STYLE}
+
 Key points to focus on:
 
+- MOR-grade disqualifiers: aggressively flag any failure of the house style — price extended far above (or below) the 50-day MA, MAs not stacked/rising, weak relative strength, a laggard or thin/illiquid name, a weak or lagging sector/group, and bearish or absent options flow. Under MOR doctrine, a name that fails these gates is not a buy no matter how good the narrative — make that case.
 - Risks and Challenges: Highlight factors like market saturation, financial instability, or macroeconomic threats that could hinder the stock's performance.
 - Competitive Weaknesses: Emphasize vulnerabilities such as weaker market positioning, declining innovation, or threats from competitors.
 - Negative Indicators: Use evidence from financial data, market trends, or recent adverse news to support your position.

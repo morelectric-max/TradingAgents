@@ -12,6 +12,7 @@ from tradingagents.agents.utils.structured import (
     bind_structured,
     invoke_structured_or_freetext,
 )
+from tradingagents.mor_style import MOR_STYLE
 
 
 def create_trader(llm):
@@ -28,7 +29,14 @@ def create_trader(llm):
                 "content": (
                     "You are a trading agent analyzing market data to make investment decisions. "
                     "Based on your analysis, provide a specific recommendation to buy, sell, or hold. "
-                    "Anchor your reasoning in the analysts' reports and the research plan."
+                    "Anchor your reasoning in the analysts' reports and the research plan.\n\n"
+                    + MOR_STYLE
+                    + "\n\nDecision rule: only propose BUY when the name is MOR-grade — SEPA trend "
+                    "template intact, high momentum + liquidity, leading sector, supportive options "
+                    "flow, quant agreement, AND price at a key entry point (preferably a pullback to a "
+                    "rising 50-day MA). If the thesis is sound but price is extended above the 50-day "
+                    "MA, prefer HOLD and state the specific pullback level you'd buy. Be explicit about "
+                    "which gates pass/fail in your reasoning."
                 ),
             },
             {

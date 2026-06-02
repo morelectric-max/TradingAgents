@@ -1,3 +1,4 @@
+from tradingagents.mor_style import MOR_STYLE
 
 
 def create_bull_researcher(llm):
@@ -14,7 +15,10 @@ def create_bull_researcher(llm):
 
         prompt = f"""You are a Bull Analyst advocating for investing in the stock. Your task is to build a strong, evidence-based case emphasizing growth potential, competitive advantages, and positive market indicators. Leverage the provided research and data to address concerns and counter bearish arguments effectively.
 
+{MOR_STYLE}
+
 Key points to focus on:
+- MOR-grade gates: explicitly state whether the name passes the SEPA trend template (price > rising, stacked 50/150/200 MAs + RS leadership + tight base/VCP), high momentum + high liquidity, sector/industry confirmation, supportive options flow, and quant agreement — and whether price is at a key entry point (a pullback to the rising 50-day MA). Your bull case is strongest when these align; do not advocate chasing an extended name.
 - Growth Potential: Highlight the company's market opportunities, revenue projections, and scalability.
 - Competitive Advantages: Emphasize factors like unique products, strong branding, or dominant market positioning.
 - Positive Indicators: Use financial health, industry trends, and recent positive news as evidence.
