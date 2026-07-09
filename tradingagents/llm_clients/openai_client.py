@@ -111,22 +111,24 @@ _PASSTHROUGH_KWARGS = (
 
 # Provider base URLs and API key env vars
 _PROVIDER_CONFIG = {
-    "xai": ("https://api.x.ai/v1", "XAI_API_KEY"),
-    "deepseek": ("https://api.deepseek.com", "DEEPSEEK_API_KEY"),
-    "qwen": ("https://dashscope-intl.aliyuncs.com/compatible-mode/v1", "DASHSCOPE_API_KEY"),
-    "glm": ("https://api.z.ai/api/paas/v4/", "ZHIPU_API_KEY"),
-    "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
-    "ollama": ("http://localhost:11434/v1", None),
+    "xai":        ("https://api.x.ai/v1",                                              "XAI_API_KEY"),
+    "deepseek":   ("https://api.deepseek.com",                                         "DEEPSEEK_API_KEY"),
+    "qwen":       ("https://dashscope-intl.aliyuncs.com/compatible-mode/v1",           "DASHSCOPE_API_KEY"),
+    "glm":        ("https://api.z.ai/api/paas/v4/",                                    "ZHIPU_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1",                                     "OPENROUTER_API_KEY"),
+    "ollama":     ("http://localhost:11434/v1",                                         None),
+    "perplexity": ("https://api.perplexity.ai",                                        "PERPLEXITY_API_KEY"),
 }
 
 
 class OpenAIClient(BaseLLMClient):
-    """Client for OpenAI, Ollama, OpenRouter, and xAI providers.
+    """Client for OpenAI, Ollama, OpenRouter, xAI, Perplexity, and other
+    OpenAI-compatible providers.
 
     For native OpenAI models, uses the Responses API (/v1/responses) which
     supports reasoning_effort with function tools across all model families
     (GPT-4.1, GPT-5). Third-party compatible providers (xAI, OpenRouter,
-    Ollama) use standard Chat Completions.
+    Ollama, Perplexity) use standard Chat Completions.
     """
 
     def __init__(
